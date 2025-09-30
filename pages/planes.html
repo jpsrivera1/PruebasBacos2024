@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes y Servicios - TecnoCompu</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* Estilos específicos para la página Planes */
+        .plans-section {
+            padding: 60px 5%;
+            background-color: #f8f9fa;
+        }
+        
+        .plans-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .plan-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-15px);
+        }
+        
+        .plan-header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .plan-card.popular .plan-header {
+            background: #1abc9c;
+        }
+        
+        .plan-card.popular:before {
+            content: 'Más Popular';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #e74c3c;
+            color: #fff;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .plan-duration {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .plan-features {
+            padding: 30px 20px;
+        }
+        
+        .plan-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features i {
+            color: #1abc9c;
+            margin-right: 10px;
+        }
+        
+        .plan-footer {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .plan-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2c3e50;
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .plan-btn:hover {
+            background: #1abc9c;
+        }
+        
+        .plan-card.popular .plan-btn {
+            background: #1abc9c;
+        }
+        
+        .plan-card.popular .plan-btn:hover {
+            background: #16a085;
+        }
+        
+        .services-section {
+            padding: 60px 5%;
+            background-color: #fff;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c3e50;
+            color: #fff;
+        }
+        
+        .service-icon i {
+            font-size: 4rem;
+        }
+        
+        .service-info {
+            padding: 25px;
+        }
+        
+        .service-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .service-description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .service-details {
+            color: #1abc9c;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-details i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .service-details i {
+            transform: translateX(5px);
+        }
+        
+        .faq-section {
+            padding: 60px 5%;
+            background-color: #f1f2f6;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: #7f8c8d;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../Imagenes_de_r/logo/FC1.png" alt="Logo TecnoCompu">
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="planes.html" class="active">Planes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../Imagenes_de_r/Imagenes portada/Imagen P1.PNG');">
+            <div class="hero-content">
+                <h1>Planes y Servicios</h1>
+                <p>Descubre nuestras soluciones personalizadas para satisfacer tus necesidades tecnológicas.</p>
+            </div>
+        </section>
+        
+        <section class="plans-section">
+            <h2>Nuestros Planes de Mantenimiento</h2>
+            <p class="section-description">Mantén tu equipo en óptimas condiciones con nuestros planes de mantenimiento preventivo y correctivo.</p>
+            
+            <div class="plans-container">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Plan Básico</h3>
+                        <div class="plan-price">Q99</div>
+                        <div class="plan-duration">por mes</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Mantenimiento físico básico</li>
+                            <li><i class="fas fa-check-circle"></i> Limpieza de software</li>
+                            <li><i class="fas fa-check-circle"></i> Actualización de controladores</li>
+                            <li><i class="fas fa-check-circle"></i> Soporte técnico telefónico</li>
+                            <li><i class="fas fa-times-circle"></i> Respaldo de datos</li>
+                            <li><i class="fas fa-times-circle"></i> Prioridad de atención</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="plan-btn">Contratar Plan</button>
+                    </div>
+                </div>
+                
+                <div class="plan-card popular">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Plan Premium</h3>
+                        <div class="plan-price">Q199</div>
+                        <div class="plan-duration">por mes</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Mantenimiento físico completo</li>
+                            <li><i class="fas fa-check-circle"></i> Limpieza de software avanzada</li>
+                            <li><i class="fas fa-check-circle"></i> Actualización de controladores</li>
+                            <li><i class="fas fa-check-circle"></i> Soporte técnico 24/7</li>
+                            <li><i class="fas fa-check-circle"></i> Respaldo de datos (100GB)</li>
+                            <li><i class="fas fa-check-circle"></i> Prioridad de atención</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="plan-btn">Contratar Plan</button>
+                    </div>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Plan Empresarial</h3>
+                        <div class="plan-price">Q499</div>
+                        <div class="plan-duration">por mes</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Mantenimiento para 5 equipos</li>
+                            <li><i class="fas fa-check-circle"></i> Optimización de red</li>
+                            <li><i class="fas fa-check-circle"></i> Actualizaciones y parches</li>
+                            <li><i class="fas fa-check-circle"></i> Soporte técnico presencial</li>
+                            <li><i class="fas fa-check-circle"></i> Respaldo de datos ilimitado</li>
+                            <li><i class="fas fa-check-circle"></i> Prioridad máxima</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="plan-btn">Contratar Plan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="services-section">
+            <h2>Servicios Adicionales</h2>
+            <p class="section-description">Ofrecemos una amplia gama de servicios tecnológicos para atender todas tus necesidades.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Reparación de Hardware</h3>
+                        <p class="service-description">Reparamos todo tipo de componentes de hardware para computadoras de escritorio y laptops.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Desarrollo de Software</h3>
+                        <p class="service-description">Creación de software a medida para empresas y soluciones personalizadas.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Instalación de Redes</h3>
+                        <p class="service-description">Diseño e implementación de redes empresariales y domésticas.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Configuración de Servidores</h3>
+                        <p class="service-description">Instalación, configuración y mantenimiento de servidores para empresas.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Seguridad Informática</h3>
+                        <p class="service-description">Protección contra malware, auditorías de seguridad y recuperación de datos.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3 class="service-title">Capacitación Técnica</h3>
+                        <p class="service-description">Cursos y talleres sobre uso de software, hardware y seguridad informática.</p>
+                        <a href="#" class="service-details">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Cuánto tiempo toma el mantenimiento de mi equipo?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>El tiempo de mantenimiento varía según el tipo de servicio y el estado del equipo. Un mantenimiento preventivo básico puede tomar entre 2 a 4 horas, mientras que un mantenimiento correctivo completo puede llevar de 24 a 48 horas dependiendo de la complejidad del problema.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Qué incluye el respaldo de datos?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nuestro servicio de respaldo de datos incluye la copia de seguridad de archivos personales como documentos, fotos, música, videos y correos electrónicos. En el caso del Plan Premium, ofrecemos hasta 100GB de almacenamiento en la nube, mientras que el Plan Empresarial ofrece almacenamiento ilimitado según las necesidades de la empresa.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Ofrecen garantía en sus servicios?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, todos nuestros servicios cuentan con garantía. Para reparaciones de hardware, la garantía es de 3 meses. Para instalaciones y configuraciones, ofrecemos 30 días de garantía. Los planes de mantenimiento incluyen soporte continuo durante toda la vigencia de la suscripción.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Puedo cambiar de plan en cualquier momento?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutamente. Puedes actualizar tu plan en cualquier momento y el cambio se aplicará de inmediato. Si decides cambiar a un plan de menor costo, el cambio se aplicará al final de tu ciclo de facturación actual.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Atienden emergencias fuera de horario laboral?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Los clientes con Plan Premium y Empresarial tienen acceso a soporte técnico 24/7 para emergencias. Los clientes con Plan Básico pueden solicitar atención de emergencia con un costo adicional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TecnoCompu</h3>
+                <p>Expertos en tecnología y componentes para computadoras desde 2015.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Chimaltenango, Guatemala</p>
+                <p><i class="fas fa-phone"></i> 55555555</p>
+                <p><i class="fas fa-envelope"></i> jsjsjsjsj@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 TecnoCompu. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/carrito.js"></script>
+    <script>
+        // Script específico para la página de planes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manejo de preguntas frecuentes
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Cerrar otros items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle estado actual
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

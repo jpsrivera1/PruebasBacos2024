@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - TecnoCompu</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* Estilos específicos para la página Nosotros */
+        .about-section {
+            padding: 60px 5%;
+            background-color: #fff;
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-text h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .about-text h2:after {
+            left: 0;
+            margin-left: 0;
+        }
+        
+        .timeline {
+            margin-top: 60px;
+        }
+        
+        .timeline-item {
+            padding: 20px;
+            border-left: 3px solid #1abc9c;
+            position: relative;
+            margin-left: 20px;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #1abc9c;
+            left: -9px;
+            top: 20px;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1abc9c;
+            margin-bottom: 10px;
+        }
+        
+        .team-section {
+            background-color: #f1f2f6;
+            padding: 60px 5%;
+        }
+        
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: calc(33.333% - 30px);
+            min-width: 250px;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .team-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .team-position {
+            color: #1abc9c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .team-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: #f1f2f6;
+            border-radius: 50%;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background: #1abc9c;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../Imagenes_de_r/logo/FC1.png" alt="Logo TecnoCompu">
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="planes.html">Planes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2>Nuestra Historia</h2>
+                    <p>TecnoCompu nació en 2015 con una visión clara: hacer accesible la tecnología a todos nuestros clientes, ofreciendo soluciones informáticas de calidad y un servicio excepcional. Lo que comenzó como una pequeña tienda en Chimaltenango, ha crecido hasta convertirse en uno de los referentes en venta de equipos y componentes de cómputo de la región.</p>
+                    <p>Desde nuestros inicios, nos hemos dedicado a seleccionar cuidadosamente cada producto que ofrecemos, trabajando con las mejores marcas y asegurándonos de que cada cliente encuentre exactamente lo que necesita para sus proyectos tecnológicos.</p>
+                    <p>A lo largo de estos 10 años, hemos ayudado a miles de clientes a encontrar el equipo perfecto para sus necesidades, desde estudiantes hasta profesionales y empresas. Nuestro compromiso con la calidad y la satisfacción del cliente ha sido la base de nuestro crecimiento.</p>
+                </div>
+                <div class="about-image">
+                    <img src="../Imagenes_de_r/Imagenes portada/Imagen P2.png" alt="Nuestra Tienda">
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <h2>Nuestra Trayectoria</h2>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <p>Fundación de TecnoCompu en Chimaltenango con un pequeño local y un equipo de 3 personas.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2017</div>
+                    <p>Expansión de nuestro catálogo de productos e inicio de servicio técnico especializado.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2019</div>
+                    <p>Apertura de nuestra segunda sucursal y lanzamiento de nuestra tienda en línea.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <p>Reconocimiento como distribuidor autorizado de las principales marcas de hardware.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <p>Renovación de nuestra imagen corporativa y ampliación de servicios de soporte remoto.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <p>Celebramos nuestro 10° aniversario con la inauguración de un centro de capacitación tecnológica.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="team-section">
+            <h2>Nuestro Equipo</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <img src="../Imagenes_de_r/Imagenes portada/Imagen P1.PNG" alt="Director General">
+                    <div class="team-info">
+                        <h3>Carlos Méndez</h3>
+                        <div class="team-position">Director General</div>
+                        <p>Fundador de TecnoCompu con más de 15 años de experiencia en el sector tecnológico.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../Imagenes_de_r/Imagenes portada/Imagen P2.png" alt="Jefe de Tecnología">
+                    <div class="team-info">
+                        <h3>Laura Hernández</h3>
+                        <div class="team-position">Jefa de Tecnología</div>
+                        <p>Especialista en hardware y configuraciones avanzadas de sistemas informáticos.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../Imagenes_de_r/Imagenes portada/Imagen P1.PNG" alt="Gerente de Ventas">
+                    <div class="team-info">
+                        <h3>Roberto Guzmán</h3>
+                        <div class="team-position">Gerente de Ventas</div>
+                        <p>Enfocado en crear experiencias de compra excepcionales para nuestros clientes.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mission-section">
+            <div class="container">
+                <h2>Misión y Visión</h2>
+                <div class="mission-container">
+                    <div class="mission-box">
+                        <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                        <p>Ofrecer soluciones tecnológicas integrales de alta calidad, brindando asesoría personalizada y un servicio excepcional que supere las expectativas de nuestros clientes.</p>
+                    </div>
+                    <div class="mission-box">
+                        <h3><i class="fas fa-eye"></i> Visión</h3>
+                        <p>Ser la empresa líder en soluciones tecnológicas en Guatemala, reconocida por nuestra excelencia, innovación y compromiso con nuestros clientes.</p>
+                    </div>
+                    <div class="mission-box">
+                        <h3><i class="fas fa-heart"></i> Valores</h3>
+                        <ul>
+                            <li>Compromiso con la calidad</li>
+                            <li>Honestidad y transparencia</li>
+                            <li>Innovación constante</li>
+                            <li>Atención personalizada</li>
+                            <li>Responsabilidad social</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TecnoCompu</h3>
+                <p>Expertos en tecnología y componentes para computadoras desde 2015.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Chimaltenango, Guatemala</p>
+                <p><i class="fas fa-phone"></i> 55555555</p>
+                <p><i class="fas fa-envelope"></i> jsjsjsjsj@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 TecnoCompu. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/carrito.js"></script>
+</body>
+</html>
